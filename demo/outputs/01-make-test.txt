@@ -1,0 +1,8 @@
+$ make test
+go test ./... -count=1
+?   	github.com/vnay92/sameseed/cmd/server	[no test files]
+ok  	github.com/vnay92/sameseed/internal/api	0.210s
+ok  	github.com/vnay92/sameseed/internal/sim	0.599s
+ok  	github.com/vnay92/sameseed/internal/store/memory	0.726s
+?   	github.com/vnay92/sameseed/internal/store/mysql	[no test files]
+ok  	github.com/vnay92/sameseed/internal/wallet	0.851s

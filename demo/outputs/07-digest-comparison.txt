@@ -1,0 +1,6 @@
+$ make dst SEED=357   # run 1
+== events=73 digest=fnv1a:04abaff56ff655f4
+$ make dst SEED=357   # run 2
+== events=73 digest=fnv1a:04abaff56ff655f4
+$ diff <(events of run 1) <(events of run 2)
+identical: all 73 events, byte for byte — same schedule, same faults, same bug

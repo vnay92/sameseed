@@ -1,0 +1,68 @@
+$ make dst SEED=415
+=== RUN   TestSimulation
+== DST replay · seed 415 · mode BROKEN
+== config: 2 clients × 3 ops, 4 accounts @ 500 paise, loss req=0.5% resp=1.0%, 3 attempts
+[t=  0.000s] genesis: acc-1 funded with 500
+[t=  0.000s] genesis: acc-2 funded with 500
+[t=  0.000s] genesis: acc-3 funded with 500
+[t=  0.000s] genesis: acc-4 funded with 500
+[t=  0.000s] sched: wake client 1
+[t=  0.000s] c1: begin credit acc-4 +100 (attempt 1/3, key=c1-op0)
+[t=  0.002s] sched: wake client 2
+[t=  0.002s] c2: begin credit acc-2 +400 (attempt 1/3, key=c2-op0)
+[t=  0.003s] sched: wake client 2
+[t=  0.003s] c2: store GetAccount(acc-2) → balance=500
+[t=  0.004s] sched: wake client 1
+[t=  0.004s] c1: store GetAccount(acc-4) → balance=500
+[t=  0.005s] sched: wake client 1
+[t=  0.005s] c1: store SetBalance(acc-4 → 600)
+[t=  0.006s] sched: wake client 1
+[t=  0.006s] c1: store InsertTransaction(txn-000001 credit acc-4 100)
+[t=  0.006s] c1: done  credit acc-4 +100 → OK txn-000001
+[t=  0.006s] c1: begin credit acc-2 +200 (attempt 1/3, key=c1-op1)
+[t=  0.007s] sched: wake client 1
+[t=  0.007s] c1: store GetAccount(acc-2) → balance=500
+[t=  0.007s] sched: wake client 1
+[t=  0.007s] c1: store SetBalance(acc-2 → 700)
+[t=  0.008s] sched: wake client 2
+[t=  0.008s] c2: store SetBalance(acc-2 → 900)
+[t=  0.009s] sched: wake client 1
+[t=  0.009s] c1: store InsertTransaction(txn-000002 credit acc-2 200)
+[t=  0.009s] c1: done  credit acc-2 +200 → OK txn-000002
+[t=  0.009s] c1: begin debit acc-1 -300 (attempt 1/3, key=c1-op2)
+[t=  0.010s] sched: wake client 1
+[t=  0.010s] c1: store GetAccount(acc-1) → balance=500
+[t=  0.011s] sched: wake client 1
+[t=  0.011s] c1: store AddBalance(acc-1, -300)
+[t=  0.012s] sched: wake client 2
+[t=  0.012s] c2: store InsertTransaction(txn-000003 credit acc-2 400)
+[t=  0.012s] c2: done  credit acc-2 +400 → OK txn-000003
+[t=  0.012s] c2: begin debit acc-3 -400 (attempt 1/3, key=c2-op1)
+[t=  0.012s] sched: wake client 2
+[t=  0.012s] c2: store GetAccount(acc-3) → balance=500
+[t=  0.014s] sched: wake client 2
+[t=  0.014s] c2: store AddBalance(acc-3, -400)
+[t=  0.015s] sched: wake client 1
+[t=  0.015s] c1: store InsertTransaction(txn-000004 debit acc-1 300)
+[t=  0.015s] c1: done  debit acc-1 -300 → OK txn-000004
+[t=  0.015s] sched: client 1 done
+[t=  0.016s] sched: wake client 2
+[t=  0.016s] c2: store InsertTransaction(txn-000005 debit acc-3 400)
+[t=  0.016s] c2: done  debit acc-3 -400 → OK txn-000005
+[t=  0.016s] c2: begin debit acc-1 -500 (attempt 1/3, key=c2-op2)
+[t=  0.016s] sched: wake client 2
+[t=  0.016s] c2: store GetAccount(acc-1) → balance=200
+[t=  0.016s] c2: done  debit acc-1 -500 → rejected: insufficient funds
+[t=  0.016s] sched: client 2 done
+== events=52 digest=fnv1a:6d6ece2617f2ded4
+== stats: ops=6 ok=5 rejected=1 timeouts=0 gave-up=0 faults: req-lost=0 resp-lost=0
+== INVARIANT VIOLATED · seed 415 (BROKEN)
+==   conservation: account acc-2 balance=900 but its ledger sums to 1100 (Δ -200 paise unaccounted)
+== replay:     make dst SEED=415        (same seed → same trace, same digest)
+== fixed path: make dst-fixed SEED=415  (WALLET_SAFE=1, same seed → green)
+    sim_test.go:87: seed 415 violated 1 invariant(s)
+--- FAIL: TestSimulation (0.00s)
+FAIL
+FAIL	github.com/vnay92/sameseed/internal/sim	0.175s
+FAIL
+make: *** [dst] Error 1

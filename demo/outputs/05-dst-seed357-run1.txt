@@ -1,0 +1,89 @@
+$ make dst SEED=357
+=== RUN   TestSimulation
+== DST replay · seed 357 · mode BROKEN
+== config: 2 clients × 3 ops, 4 accounts @ 500 paise, loss req=0.5% resp=1.0%, 3 attempts
+[t=  0.000s] genesis: acc-1 funded with 500
+[t=  0.000s] genesis: acc-2 funded with 500
+[t=  0.000s] genesis: acc-3 funded with 500
+[t=  0.000s] genesis: acc-4 funded with 500
+[t=  0.001s] sched: wake client 2
+[t=  0.001s] c2: begin debit acc-2 -100 (attempt 1/3, key=c2-op0)
+[t=  0.002s] sched: wake client 1
+[t=  0.002s] c1: begin debit acc-1 -100 (attempt 1/3, key=c1-op0)
+[t=  0.003s] sched: wake client 1
+[t=  0.003s] c1: store GetAccount(acc-1) → balance=500
+[t=  0.004s] sched: wake client 1
+[t=  0.004s] c1: store AddBalance(acc-1, -100)
+[t=  0.005s] sched: wake client 1
+[t=  0.005s] c1: store InsertTransaction(txn-000001 debit acc-1 100)
+[t=  0.005s] c1: done  debit acc-1 -100 → OK txn-000001
+[t=  0.005s] c1: begin refund of txn-000001 (attempt 1/3, key=c1-op1)
+[t=  0.006s] sched: wake client 2
+[t=  0.006s] c2: store GetAccount(acc-2) → balance=500
+[t=  0.007s] sched: wake client 2
+[t=  0.007s] c2: store AddBalance(acc-2, -100)
+[t=  0.008s] sched: wake client 2
+[t=  0.008s] c2: store InsertTransaction(txn-000002 debit acc-2 100)
+[t=  0.008s] c2: done  debit acc-2 -100 → OK txn-000002
+[t=  0.008s] c2: begin refund of txn-000001 (attempt 1/3, key=c2-op1)
+[t=  0.008s] sched: wake client 1
+[t=  0.008s] c1: store GetTransaction(txn-000001) → debit acc-1 100 refunded=false
+[t=  0.010s] sched: wake client 2
+[t=  0.010s] c2: store GetTransaction(txn-000001) → debit acc-1 100 refunded=false
+[t=  0.010s] c2: FAULT response lost — GetTransaction(txn-000001) WAS applied; caller will time out
+[t=  0.011s] sched: wake client 1
+[t=  0.011s] c1: net  AddBalance(acc-1, +100) delayed in flight
+[t=  0.012s] sched: wake client 2
+[t=  0.012s] c2: retry refund of txn-000001 → timed out, retrying with same key
+[t=  0.013s] sched: wake client 1
+[t=  0.013s] c1: store AddBalance(acc-1, +100)
+[t=  0.014s] sched: wake client 2
+[t=  0.014s] c2: begin refund of txn-000001 (attempt 2/3, key=c2-op1)
+[t=  0.015s] sched: wake client 1
+[t=  0.015s] c1: store InsertTransaction(txn-000003 refund acc-1 100)
+[t=  0.016s] sched: wake client 2
+[t=  0.016s] c2: store GetTransaction(txn-000001) → debit acc-1 100 refunded=false
+[t=  0.017s] sched: wake client 1
+[t=  0.017s] c1: store MarkRefunded(txn-000001)
+[t=  0.017s] c1: done  refund of txn-000001 → OK txn-000003
+[t=  0.017s] c1: begin refund of txn-000002 (attempt 1/3, key=c1-op2)
+[t=  0.018s] sched: wake client 1
+[t=  0.018s] c1: store GetTransaction(txn-000002) → debit acc-2 100 refunded=false
+[t=  0.019s] sched: wake client 2
+[t=  0.019s] c2: store AddBalance(acc-1, +100)
+[t=  0.021s] sched: wake client 2
+[t=  0.021s] c2: net  InsertTransaction(txn-000004 refund acc-1 100) delayed in flight
+[t=  0.022s] sched: wake client 2
+[t=  0.022s] c2: store InsertTransaction(txn-000004 refund acc-1 100)
+[t=  0.023s] sched: wake client 1
+[t=  0.023s] c1: store AddBalance(acc-2, +100)
+[t=  0.024s] sched: wake client 1
+[t=  0.024s] c1: store InsertTransaction(txn-000005 refund acc-2 100)
+[t=  0.025s] sched: wake client 2
+[t=  0.025s] c2: store MarkRefunded(txn-000001)
+[t=  0.025s] c2: done  refund of txn-000001 → OK txn-000004
+[t=  0.025s] c2: begin credit acc-1 +100 (attempt 1/3, key=c2-op2)
+[t=  0.025s] sched: wake client 2
+[t=  0.025s] c2: store GetAccount(acc-1) → balance=600
+[t=  0.026s] sched: wake client 2
+[t=  0.026s] c2: store SetBalance(acc-1 → 700)
+[t=  0.026s] sched: wake client 1
+[t=  0.026s] c1: store MarkRefunded(txn-000002)
+[t=  0.026s] c1: done  refund of txn-000002 → OK txn-000005
+[t=  0.026s] sched: client 1 done
+[t=  0.027s] sched: wake client 2
+[t=  0.027s] c2: store InsertTransaction(txn-000006 credit acc-1 100)
+[t=  0.027s] c2: done  credit acc-1 +100 → OK txn-000006
+[t=  0.027s] sched: client 2 done
+== events=73 digest=fnv1a:04abaff56ff655f4
+== stats: ops=6 ok=6 rejected=0 timeouts=1 gave-up=0 faults: req-lost=0 resp-lost=1
+== INVARIANT VIOLATED · seed 357 (BROKEN)
+==   double-refund: txn txn-000001 (debit acc-1 100) refunded 2 times: [txn-000003 txn-000004]
+== replay:     make dst SEED=357        (same seed → same trace, same digest)
+== fixed path: make dst-fixed SEED=357  (WALLET_SAFE=1, same seed → green)
+    sim_test.go:87: seed 357 violated 1 invariant(s)
+--- FAIL: TestSimulation (0.00s)
+FAIL
+FAIL	github.com/vnay92/sameseed/internal/sim	0.176s
+FAIL
+make: *** [dst] Error 1

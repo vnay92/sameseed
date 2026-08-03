@@ -1,0 +1,8 @@
+$ make test-race
+go test -race ./... -count=1
+?   	github.com/vnay92/sameseed/cmd/server	[no test files]
+ok  	github.com/vnay92/sameseed/internal/api	1.863s
+ok  	github.com/vnay92/sameseed/internal/sim	2.265s
+ok  	github.com/vnay92/sameseed/internal/store/memory	1.428s
+?   	github.com/vnay92/sameseed/internal/store/mysql	[no test files]
+ok  	github.com/vnay92/sameseed/internal/wallet	2.663s

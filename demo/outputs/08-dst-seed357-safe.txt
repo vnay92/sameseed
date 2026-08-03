@@ -1,0 +1,42 @@
+$ make dst-fixed SEED=357
+=== RUN   TestSimulation
+== DST replay · seed 357 · mode SAFE (WALLET_SAFE=1)
+== config: 2 clients × 3 ops, 4 accounts @ 500 paise, loss req=0.5% resp=1.0%, 3 attempts
+[t=  0.000s] genesis: acc-1 funded with 500
+[t=  0.000s] genesis: acc-2 funded with 500
+[t=  0.000s] genesis: acc-3 funded with 500
+[t=  0.000s] genesis: acc-4 funded with 500
+[t=  0.001s] sched: wake client 2
+[t=  0.001s] c2: begin debit acc-2 -100 (attempt 1/3, key=c2-op0)
+[t=  0.002s] sched: wake client 1
+[t=  0.002s] c1: begin debit acc-1 -100 (attempt 1/3, key=c1-op0)
+[t=  0.003s] sched: wake client 1
+[t=  0.003s] c1: store ApplyDebit(acc-1 -100 key=c1-op0) → txn-000002
+[t=  0.003s] c1: done  debit acc-1 -100 → OK txn-000002
+[t=  0.003s] c1: begin debit acc-1 -300 (attempt 1/3, key=c1-op1)
+[t=  0.003s] sched: wake client 1
+[t=  0.003s] c1: store ApplyDebit(acc-1 -300 key=c1-op1) → txn-000003
+[t=  0.003s] c1: done  debit acc-1 -300 → OK txn-000003
+[t=  0.003s] c1: begin credit acc-1 +200 (attempt 1/3, key=c1-op2)
+[t=  0.003s] sched: wake client 1
+[t=  0.003s] c1: store ApplyCredit(acc-1 +200 key=c1-op2) → txn-000004
+[t=  0.003s] c1: done  credit acc-1 +200 → OK txn-000004
+[t=  0.003s] sched: client 1 done
+[t=  0.004s] sched: wake client 2
+[t=  0.004s] c2: store ApplyDebit(acc-2 -100 key=c2-op0) → txn-000001
+[t=  0.004s] c2: done  debit acc-2 -100 → OK txn-000001
+[t=  0.004s] c2: begin refund of txn-000002 (attempt 1/3, key=c2-op1)
+[t=  0.005s] sched: wake client 2
+[t=  0.005s] c2: store ApplyRefund(of txn-000002 key=c2-op1) → txn-000005
+[t=  0.005s] c2: done  refund of txn-000002 → OK txn-000005
+[t=  0.005s] c2: begin debit acc-1 -100 (attempt 1/3, key=c2-op2)
+[t=  0.005s] sched: wake client 2
+[t=  0.005s] c2: store ApplyDebit(acc-1 -100 key=c2-op2) → txn-000006
+[t=  0.005s] c2: done  debit acc-1 -100 → OK txn-000006
+[t=  0.005s] sched: client 2 done
+== events=32 digest=fnv1a:318d9684b9e2832f
+== stats: ops=6 ok=6 rejected=0 timeouts=0 gave-up=0 faults: req-lost=0 resp-lost=0
+== all invariants hold on seed 357 (SAFE (WALLET_SAFE=1))
+--- PASS: TestSimulation (0.00s)
+PASS
+ok  	github.com/vnay92/sameseed/internal/sim	0.222s

@@ -1,0 +1,8 @@
+$ make dst-fixed
+=== RUN   TestSimulation
+== DST sweep · seeds 1..500 · mode SAFE (WALLET_SAFE=1)
+== sweep done: 500 seeds, 500 passed, 0 failed
+== all invariants hold on every seed (SAFE (WALLET_SAFE=1))
+--- PASS: TestSimulation (0.03s)
+PASS
+ok  	github.com/vnay92/sameseed/internal/sim	0.202s

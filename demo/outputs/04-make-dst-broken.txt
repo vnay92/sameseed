@@ -1,0 +1,23 @@
+$ make dst
+=== RUN   TestSimulation
+== DST sweep · seeds 1..500 · mode BROKEN
+   seed    4  FAIL  conservation: account acc-2 balance=1300 but its ledger sums to 1000 (Δ +300 paise unaccounted)
+   seed    6  FAIL  double-refund: txn txn-000002 (debit acc-3 300) refunded 2 times: [txn-000003 txn-000005]
+   seed    8  FAIL  conservation: account acc-1 balance=1200 but its ledger sums to 1500 (Δ -300 paise unaccounted)
+   seed   18  FAIL  conservation: account acc-3 balance=1000 but its ledger sums to 800 (Δ +200 paise unaccounted)
+   seed   24  FAIL  double-refund: txn txn-000002 (debit acc-3 300) refunded 2 times: [txn-000003 txn-000004]
+   seed   27  FAIL  double-refund: txn txn-000001 (debit acc-3 500) refunded 2 times: [txn-000003 txn-000004]
+   seed   40  FAIL  double-refund: txn txn-000003 (debit acc-2 100) refunded 2 times: [txn-000006 txn-000005]
+   seed   41  FAIL  conservation: account acc-3 balance=1000 but its ledger sums to 700 (Δ +300 paise unaccounted)
+   seed   42  FAIL  conservation: account acc-3 balance=1400 but its ledger sums to 1000 (Δ +400 paise unaccounted)
+   seed   53  FAIL  double-refund: txn txn-000001 (debit acc-2 100) refunded 2 times: [txn-000003 txn-000004]
+   … and 137 more failing seeds
+== sweep done: 500 seeds, 353 passed, 147 failed
+== failing seeds by invariant: conservation=113 negative-balance=12 double-refund=34
+== replay any failure deterministically:  make dst SEED=4
+    sim_test.go:136: 147/500 seeds violated invariants in mode BROKEN
+--- FAIL: TestSimulation (0.04s)
+FAIL
+FAIL	github.com/vnay92/sameseed/internal/sim	0.219s
+FAIL
+make: *** [dst] Error 1

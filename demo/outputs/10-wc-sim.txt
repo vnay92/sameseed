@@ -1,0 +1,9 @@
+$ wc -l internal/sim/sim.go internal/sim/store.go internal/sim/workload.go internal/sim/invariants.go
+     226 internal/sim/sim.go
+     140 internal/sim/store.go
+      99 internal/sim/workload.go
+      69 internal/sim/invariants.go
+     534 total
+
+$ wc -l internal/sim/sim_test.go   # the sweep + determinism tests
+     140 internal/sim/sim_test.go

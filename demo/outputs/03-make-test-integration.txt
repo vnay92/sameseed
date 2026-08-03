@@ -1,0 +1,14 @@
+$ make test-integration
+MYSQL_DSN='wallet:wallet@tcp(127.0.0.1:3307)/wallet?parseTime=true' go test -race -tags integration ./internal/store/mysql/ -count=1 -v
+=== RUN   TestWalletFlowAgainstMySQL
+=== RUN   TestWalletFlowAgainstMySQL/broken
+=== RUN   TestWalletFlowAgainstMySQL/safe
+--- PASS: TestWalletFlowAgainstMySQL (0.05s)
+    --- PASS: TestWalletFlowAgainstMySQL/broken (0.03s)
+    --- PASS: TestWalletFlowAgainstMySQL/safe (0.02s)
+=== RUN   TestIdempotentRetryAgainstMySQL
+--- PASS: TestIdempotentRetryAgainstMySQL (0.01s)
+=== RUN   TestSafeModeConcurrencyAgainstMySQL
+--- PASS: TestSafeModeConcurrencyAgainstMySQL (0.04s)
+PASS
+ok  	github.com/vnay92/sameseed/internal/store/mysql	1.557s
